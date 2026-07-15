@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENWAJO.ID - Generasi Berencana Wajo</title>
+    <style>
+        /* --- DYNAMIC & ROYAL BUGIS COLOR PALETTE --- */
+        :root {
+            --primary: #800020; /* Burgundy / Merah Marun Bangsawan */
+            --secondary: #D4AF37; /* Emas Klasik */
+            --dark: #2C1E21; /* Cokelat Gelap / Kayu */
+            --light: #FAF8F5; /* Krem Hangat */
+            --accent-teal: #20B2AA; 
+            --accent-orange: #CD5C5C;
+            --card-bg: #FFFFFF;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- LAYOUT CONTAINER --- */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- SIDEBAR NAVIGATION (MENU SAMPING) --- */
+        aside {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--dark), #4A1E25);
+            color: white;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            border-right: 4px solid var(--secondary);
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .close-menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: none; /* Hanya muncul di HP */
+        }
+
+        nav {
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        nav button {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #E0E0E0;
+            padding: 1rem 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        nav button:hover, nav button.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(128, 0, 32, 0.4);
+            transform: translateX(5px);
+        }
+
+        /* --- MAIN CONTENT AREA --- */
+        .main-wrapper {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* --- MOBILE HEADER --- */
+        .mobile-header {
+            background: linear-gradient(135deg, var(--dark), #4A1E25);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: none; /* Sembunyikan di Desktop */
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 990;
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .open-menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* --- CONTENT MAIN --- */
+        main {
+            flex: 1;
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+        }
+
+        .page {
+            display: none;
+            animation: slideUp 0.5s ease-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            text-align: center;
+        }
+
+        /* --- HALAMAN 1: PAPPASENG BUGIS --- */
+        .intro-box {
+            background: linear-gradient(135deg, #FFFFFF, #FFF9F2);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.05);
+            margin-bottom: 2.5rem;
+            border-left: 8px solid var(--primary);
+        }
+
+        .filosofi-genre-utama {
+            background: linear-gradient(135deg, #FFFBF0, #FFF5E1);
+            border: 2px dashed var(--secondary);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            font-weight: 500;
+            color: #333;
+        }
+
+        /* Sulapa Eppa Grid */
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 20px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 6px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .step-card:nth-child(2) { border-bottom-color: var(--secondary); }
+        .step-card:nth-child(3) { border-bottom-color: var(--accent-orange); }
+        .step-card:nth-child(4) { border-bottom-color: var(--accent-teal); }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+        }
+
+        .step-num {
+            font-size: 3rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.03);
+            position: absolute;
+            top: -5px;
+            right: 15px;
+        }
+
+        /* Kartu Pappaseng */
+        .motif-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 2rem;
+        }
+
+        .motif-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.8rem;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .motif-canvas {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.2rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(128, 0, 32, 0.2);
+            color: var(--secondary);
+        }
+
+        .pappaseng-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .filosofi-text {
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            color: #444;
+            background-color: #FAF8F5;
+            padding: 1rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--secondary);
+            text-align: left;
+        }
+
+        .research-badge {
+            background-color: rgba(128, 0, 32, 0.08);
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            display: inline-block;
+        }
+
+        /* --- HALAMAN 2: MATERI GENRE --- */
+        .genre-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .genre-card {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .genre-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .genre-card:nth-child(1)::before { background: var(--primary); }
+        .genre-card:nth-child(2)::before { background: var(--secondary); }
+        .genre-card:nth-child(3)::before { background: var(--accent-orange); }
+
+        .genre-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+        }
+
+        /* --- HALAMAN 3: KUIS INTERAKTIF --- */
+        .quiz-container {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            max-width: 700px;
+            margin: 0 auto;
+            border: 1px solid rgba(128, 0, 32, 0.08);
+        }
+
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            background-color: #FAF8F5;
+            border: 2px solid #EAE5DD;
+            border-radius: 12px;
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .quiz-option:hover {
+            background-color: #FFF9F0;
+            border-color: var(--secondary);
+            transform: translateX(4px);
+        }
+
+        .quiz-btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 1.2rem;
+            display: none;
+            box-shadow: 0 4px 12px rgba(128, 0, 32, 0.25);
+        }
+
+        /* --- HALAMAN 4 & 5: INFO & KONTAK --- */
+        .info-section {
+            background: var(--card-bg);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .socmed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .socmed-card {
+            background: #FAF8F5;
+            padding: 1.8rem;
+            border-radius: 16px;
+            border: 2px solid #EAE5DD;
+            transition: all 0.3s;
+        }
+
+        .socmed-card h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .socmed-card:hover {
+            background: white;
+            border-color: var(--secondary);
+            transform: translateY(-4px);
+        }
+
+        /* --- OVERLAY UNTUK HP --- */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 995;
+            display: none;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark);
+            color: #D2C9C9;
+            margin-top: 4rem;
+            border-top: 4px solid var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE STYLING (HP & TABLET) --- */
+        @media (max-width: 992px) {
+            aside {
+                transform: translateX(-100%); /* Sembunyikan sidebar ke kiri defaultnya */
+            }
+
+            aside.open {
+                transform: translateX(0); /* Munculkan saat tombol hamburger diklik */
+            }
+
+            .close-menu-btn {
+                display: block; /* Tombol silang di menu samping */
+            }
+
+            .main-wrapper {
+                margin-left: 0; /* Content memenuhi layar HP */
+            }
+
+            .mobile-header {
+                display: flex; /* Aktifkan header mobile */
+            }
+
+            .sidebar-overlay.active {
+                display: block; /* Aktifkan penutup latar belakang saat menu terbuka */
+            }
+
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+
+        <aside id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">GEN<span>WAJO</span>.ID</div>
+                <button class="close-menu-btn" onclick="toggleSidebar()">&times;</button>
+            </div>
+            <nav>
+                <button onclick="switchPage('pappaseng')" id="btn-pappaseng" class="active">📜 Pappaseng Leluhur</button>
+                <button onclick="switchPage('genre')" id="btn-genre">💡 Materi GenRe</button>
+                <button onclick="switchPage('kuis')" id="btn-kuis">🎮 Kuis Interaktif</button>
+                <button onclick="switchPage('tentang')" id="btn-tentang">ℹ️ Tentang Kami</button>
+                <button onclick="switchPage('kontak')" id="btn-kontak">📞 Kontak Kami</button>
+            </nav>
+        </aside>
+
+        <div class="main-wrapper">
+            
+            <header class="mobile-header">
+                <button class="open-menu-btn" onclick="toggleSidebar()">☰</button>
+                <div class="logo" style="font-size: 1.4rem;">GEN<span>WAJO</span>.ID</div>
+                <div style="width: 28px;"></div> </header>
+
+            <main>
+
+                <section id="pappaseng" class="page active">
+                    <h2>Pappaseng & Falsafah Hidup Realistis</h2>
+                    
+                    <div class="intro-box">
+                        <h3 style="color:var(--primary);">Verifikasi Ilmiah Nilai Lokal</h3>
+                        <p style="font-size: 1rem; color: #333; margin-top: 0.5rem;">Karakter luhur masyarakat Bugis-Makassar tidak didasarkan pada asumsi, melainkan nilai tertulis dalam manuskrip sejarah. Nilai ini melatih remaja mengedepankan logika rasional (<em>Acca</em>) dan moralitas diri (<em>Siri'</em>) dalam merencanakan masa depan.</p>
+                        <div class="filosofi-genre-utama">
+                            📑 <strong>Landasan Sejarah:</strong> Kebudayaan Bugis menolak keras ketergesaan keputusan hidup. Kematangan akal budi harus mendahului tindakan fisik, konsep yang selaras penuh dengan program penyiapan berkeluarga bagi remaja.
+                        </div>
+                    </div>
+
+                    <h3 style="text-align:center; margin-bottom:0.5rem; color:var(--primary);">Siri' na Pacce & Sulapa Eppa</h3>
+                    <p style="text-align:center; max-width:700px; margin:0 auto 2rem; color:#555; font-size: 0.95rem;">Empat pilar karakter manusia seimbang berdasarkan kosmologi Bugis klasik yang dikaji secara akademis:</p>
+                    
+                    <div class="steps-container">
+                        <div class="step-card">
+                            <div class="step-num">01</div>
+                            <h4 style="color:var(--primary)">Lempu'</h4>
+                            <p style="margin-top:0.5rem; font-size:0.85rem; color:#555;"><strong>Kejujuran:</strong> Integritas moral untuk mengakui batasan kapasitas diri sebelum memikul tanggung jawab besar.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">02</div>
+                            <h4 style="color:var(--secondary)">Acca</h4>
+                            <p style="margin-top:0.5rem; font-size:0.85rem; color:#555;"><strong>Kecerdasan:</strong> Berpikir taktis dan berbasis ilmu pengetahuan dalam memelihara kesejahteraan masa depan.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">03</div>
+                            <h4 style="color:var(--accent-orange)">Getteng</h4>
+                            <p style="margin-top:0.5rem; font-size:0.85rem; color:#555;"><strong>Ketegasan:</strong> Konsistensi menolak pengaruh eksternal yang destruktif demi menjaga kesepakatan prinsip hidup.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-num">04</div>
+                            <h4 style="color:var(--accent-teal)">Siri'</h4>
+                            <p style="margin-top:0.5rem; font-size:0.85rem; color:#555;"><strong>Harga Diri:</strong> Rasa malu intelektual dan sosial untuk tidak melakukan tindakan yang merendahkan martabat.</p>
+                        </div>
+                    </div>
+
+                    <h3 style="text-align:center; margin-top:3rem; color:var(--primary);">Korelasi Manuskrip dengan 3 Pilar GenRe</h3>
+                    <div class="motif-container">
+                        
+                        <div class="motif-card">
+                            <div>
+                                <div class="motif-canvas">
+                                    <svg width="70" height="70" viewBox="0 0 100 100">
+                                        <polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="var(--secondary)" stroke-width="4"/>
+                                        <circle cx="50" cy="50" r="10" fill="var(--secondary)"/>
+                                    </svg>
+                                </div>
+                                <h4 class="pappaseng-title">1. Pendewasaan Usia Perkawinan (PUP)</h4>
+                                <div class="filosofi-text">
+                                    <strong>"Aja' mumaelo riparioloang cinnamu ri amaccangmu."</strong>
+                                    <p style="font-style:italic; font-size:0.8rem; color:#666; margin: 0.4rem 0;">(Janganlah engkau mau didahului oleh nafsumu daripada kecerdasan/kebijaksanaanmu.)</p>
+                                    <hr style="border:0; border-top:1px solid #DDD; margin:0.5rem 0;">
+                                    <strong>Aplikasi GenRe:</strong> Menghindari pernikahan dini membutuhkan kontrol rasional yang matang di atas hasrat sesaat. 
+                                </div>
+                            </div>
+                            <span class="research-badge">Sumber: Transkripsi Lontara' Pappaseng Bugis</span>
+                        </div>
+
+                        <div class="motif-card">
+                            <div>
+                                <div class="motif-canvas">
+                                    <svg width="70" height="70" viewBox="0 0 100 100">
+                                        <polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="var(--secondary)" stroke-width="4"/>
+                                        <line x1="50" y1="5" x2="50" y2="95" stroke="var(--secondary)" stroke-width="2"/>
+                                        <line x1="5" y1="50" x2="95" y2="50" stroke="var(--secondary)" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <h4 class="pappaseng-title">2. Kesehatan Reproduksi</h4>
+                                <div class="filosofi-text">
+                                    <strong>"Siri' emmi rionrong ri lino. Lettu' tebba'na siri'e, lettu' tebba'na nyawaé."</strong>
+                                    <p style="font-style:italic; font-size:0.8rem; color:#666; margin: 0.4rem 0;">(Hanya karena siri' kita tinggal di dunia. Jika siri' telah mati, maka matilah pula arti kehidupan.)</p>
+                                    <hr style="border:0; border-top:1px solid #DDD; margin:0.5rem 0;">
+                                    <strong>Aplikasi GenRe:</strong> Menjaga kesehatan dan integritas organ reproduksi dari kerusakan moral/fisik adalah cara tertinggi memelihara kehormatan diri (*Siri'*).
+                                </div>
+                            </div>
+                            <span class="research-badge">Ref: Budaya Hukum Siri' (Prof. Mattulada)</span>
+                        </div>
+
+                        <div class="motif-card">
+                            <div>
+                                <div class="motif-canvas">
+                                    <svg width="70" height="70" viewBox="0 0 100 100">
+                                        <polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="var(--secondary)" stroke-width="4"/>
+                                        <rect x="35" y="35" width="30" height="30" fill="none" stroke="var(--secondary)" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <h4 class="pappaseng-title">3. Penolakan TRIAD KRR</h4>
+                                <div class="filosofi-text">
+                                    <strong>"Aja' mualai tappe' ri runtu'e, aja' mualai tellang ri seppo'e."</strong>
+                                    <p style="font-style:italic; font-size:0.8rem; color:#666; margin: 0.4rem 0;">(Jangan mengambil sandaran pada tiang yang akan roboh, jangan menumpang tenggelam pada perahu yang bocor.)</p>
+                                    <hr style="border:0; border-top:1px solid #DDD; margin:0.5rem 0;">
+                                    <strong>Aplikasi GenRe:</strong> Larangan keras menceburkan diri dalam pergaulan bebas, penyalahgunaan NAPZA, dan perilaku berisiko tinggi yang merusak masa depan.
+                                </div>
+                            </div>
+                            <span class="research-badge">Ref: Lontara' Latoa / Etika Tradisional</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="genre" class="page">
+                    <h2>Pilar Utama Remaja Berencana</h2>
+                    <p style="text-align:center; margin-bottom: 2.5rem; font-size:1rem; max-width:800px; margin-left:auto; margin-right:auto; color: #555;">Pelajari pilar utama pergerakan GenRe demi menyelamatkan masa depan generasi muda Kabupaten Wajo.</p>
+                    
+                    <div class="genre-grid">
+                        <div class="genre-card">
+                            <h3 style="color:var(--primary)">1. Pendewasaan Usia Perkawinan (PUP)</h3>
+                            <p style="font-weight: 600; margin: 0.5rem 0; font-size: 0.95rem;">Merencanakan Kesiapan Sebelum Melangkah</p>
+                            <p style="color: #555; font-size: 0.9rem;">Pendewasaan Usia Perkawinan (PUP) adalah upaya untuk mendorong remaja merencanakan pernikahan pada usia yang matang, yaitu minimal 21 tahun bagi perempuan dan 25 tahun bagi laki-laki, agar memiliki kesiapan yang cukup sebelum memasuki kehidupan berkeluarga. PUP tidak hanya berbicara tentang usia, tetapi juga tentang kesiapan dalam aspek pendidikan, kesehatan, mental, emosional, dan ekonomi.
+Melalui PUP, remaja diberikan kesempatan untuk menyelesaikan pendidikan, mengembangkan potensi diri, serta mempersiapkan masa depan yang lebih baik sebelum memikul tanggung jawab sebagai suami, istri, dan orang tua. Kesiapan ini penting agar pasangan mampu membangun keluarga yang harmonis, mengambil keputusan dengan bijak, serta menghadapi tantangan rumah tangga dengan lebih dewasa.
+Selain itu, PUP juga berperan dalam meningkatkan kualitas kesehatan ibu dan anak serta menjadi salah satu langkah strategis dalam mencegah stunting. Dengan menikah pada usia yang tepat dan kondisi yang siap, diharapkan lahir generasi yang sehat, cerdas, dan berkualitas sehingga mampu mewujudkan keluarga yang sejahtera dan berdaya saing di masa depan..</p>
+                        </div>
+                        <div class="genre-card">
+                            <h3 style="color:var(--secondary)">2. Kesehatan Reproduksi (Kespro)</h3>
+                            <p style="font-weight: 600; margin: 0.5rem 0; font-size: 0.95rem;">Menjaga Kesucian & Kesehatan Fisik</p>
+                            <p style="color: #555; font-size: 0.9rem;">Kesehatan Reproduksi (Kespro) merupakan upaya untuk menjaga dan memelihara kesehatan organ reproduksi agar tetap berfungsi secara optimal, bersih, dan sehat sejak masa remaja. Kespro tidak hanya membahas perubahan fisik saat pubertas, tetapi juga memberikan pemahaman mengenai cara merawat organ reproduksi, menjaga kebersihan diri, serta menerapkan pola hidup sehat untuk mencegah berbagai gangguan dan penyakit.
+Pemahaman tentang kesehatan reproduksi sangat penting agar remaja mampu mengambil keputusan yang bertanggung jawab terhadap dirinya sendiri, memahami batasan dalam pergaulan, serta menghindari perilaku berisiko yang dapat berdampak pada kesehatan fisik maupun masa depan mereka. Edukasi kesehatan reproduksi juga membantu remaja mengenali perubahan tubuh secara positif dan menghindari informasi yang keliru dari sumber yang tidak terpercaya.
+Selain menjaga kesehatan fisik, kesehatan reproduksi juga menanamkan nilai moral, etika, dan tanggung jawab dalam kehidupan sehari-hari. Dengan memiliki pengetahuan dan kesadaran yang baik tentang kesehatan reproduksi, remaja diharapkan dapat tumbuh menjadi generasi yang sehat, cerdas, berkarakter, serta siap menghadapi masa depan dan kehidupan berkeluarga yang berkualitas..</p>
+                        </div>
+                        <div class="genre-card">
+                            <h3 style="color:var(--accent-orange)">3. Penolakan TRIAD KRR</h3>
+                            <p style="font-weight: 600; margin: 0.5rem 0; font-size: 0.95rem;">Tiga Perang Melawan Risiko Masa Depan</p>
+                            <p style="color: #555; font-size: 0.9rem;">TRIAD KRR merupakan tiga risiko utama yang dihadapi remaja dan dapat memengaruhi kesehatan, pendidikan, serta masa depan mereka, yaitu seks pranikah, pernikahan dini, dan penyalahgunaan NAPZA. Ketiga hal ini menjadi fokus utama dalam Program GenRe karena dapat menimbulkan berbagai dampak negatif, baik bagi individu, keluarga, maupun masyarakat.
+Seks pranikah dapat meningkatkan risiko kehamilan yang tidak direncanakan dan infeksi menular seksual, sementara pernikahan dini sering kali menyebabkan putus sekolah, ketidaksiapan mental, serta kesulitan ekonomi dalam kehidupan berkeluarga. Di sisi lain, penyalahgunaan NAPZA dapat merusak kesehatan fisik dan mental, menurunkan prestasi, serta menghambat remaja dalam meraih cita-cita dan mengembangkan potensinya.
+Melalui pemahaman dan penolakan terhadap TRIAD KRR, remaja diharapkan mampu membuat keputusan yang bijak, menjaga diri dari perilaku berisiko, serta mempersiapkan masa depan yang lebih baik. Dengan menjadi remaja yang sehat, cerdas, dan berkarakter, generasi muda dapat tumbuh menjadi individu yang produktif dan siap menghadapi lima transisi kehidupan secara berkualitas..</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="kuis" class="page">
+                    <h2>Asah Otak Interaktif</h2>
+                    <div class="quiz-container" id="quiz-box">
+                        <div id="question-area">
+                            <h3 id="question-text">Memuat pertanyaan...</h3>
+                            <div id="options-area"></div>
+                        </div>
+                        <button id="next-btn" class="quiz-btn" onclick="nextQuestion()">Lanjutkan Pertanyaan</button>
+                    </div>
+                </section>
+
+                <section id="tentang" class="page">
+                    <h2>Tentang GENWAJO.ID</h2>
+                    <div class="info-section">
+                        <p style="font-size: 1.1rem; max-width:800px; margin: 0 auto; color:#444; line-height:1.7;"><strong>GENWAJO.ID</strong> adalah inisiatif digital remaja Kabupaten Wajo untuk melestarikan nilai adab dan pesan suci leluhur Bugis (<strong>Pappaseng</strong>) demi menyukseskan program <strong>Generasi Berencana (GenRe) BKKBN</strong>. Kami percaya, kemajuan bangsa lahir dari generasi yang kuat budayanya dan terencana masa depannya.</p>
+                    </div>
+                </section>
+
+                <section id="kontak" class="page">
+                    <h2>Layanan & Media Informasi</h2>
+                    <div class="info-section">
+                        <p style="font-size: 1rem;">Hubungi forum rembukan remaja berencana Kabupaten Wajo dan BKKBN:</p>
+                        
+                        <div class="socmed-grid">
+                            <div class="socmed-card">
+                                <h4>BKKBN SULAWESI SELATAN</h4>
+                                <p style="font-size: 0.85rem; color:#666; margin-bottom: 1rem;">Badan Kependudukan dan Keluarga Berencana Nasional</p>
+                                <p style="font-size:0.9rem;">🌐 Website: <strong>bkkbn.go.id</strong></p>
+                                <p style="font-size:0.9rem;">📸 Instagram: <strong>@bkkbnsulsel</strong></p>
+                            </div>
+                            <div class="socmed-card">
+                                <h4>Forum GenRe Kab. Wajo</h4>
+                                <p style="font-size: 0.85rem; color:#666; margin-bottom: 1rem;">Lembaga Konseling dan Pemberdayaan Remaja Berencana Wajo</p>
+                                <p style="font-size:0.9rem;">📸 Instagram: <strong>@genre_wajo</strong></p>
+                                <p style="font-size:0.9rem;">📍 Lokasi: <strong>Sengkang, Kabupaten Wajo</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <footer>
+                <p>&copy; 2026 GENWAJO.ID - Harmonisasi Pesan Leluhur & Generasi Berencana Indonesia.</p>
+            </footer>
+
+        </div>
+    </div>
+
+    <script>
+        // 1. Sistem Navigasi SPA & Toggle Sidebar Mobile
+        function switchPage(pageId) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Nonaktifkan semua tombol menu
+            const buttons = document.querySelectorAll('nav button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Tampilkan halaman & aktifkan tombol menu terpilih
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('btn-' + pageId).classList.add('active');
+
+            // Scroll otomatis ke atas konten saat berpindah halaman
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Otomatis menutup sidebar di tampilan mobile jika diklik
+            if (window.innerWidth <= 992) {
+                toggleSidebar();
+            }
+
+            // Inisialisasi ulang kuis jika membuka halaman kuis
+            if(pageId === 'kuis') {
+                currentQuestionIndex = 0;
+                score = 0;
+                loadQuestion();
+            }
+        }
+
+        // Fungsi buka-tutup Sidebar di HP
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('active');
+        }
+
+        // 2. Data Kuis Terkait Pappaseng & GenRe (PUP, Kespro, TRIAD KRR)
+        const quizData = [
+            {
+                question: "Berapakah batasan umur pernikahan paling ideal menurut gerakan GenRe demi kesiapan diri secara penuh?",
+                options: ["18 tahun (Perempuan) & 20 tahun (Laki-laki)", "21 tahun (Perempuan) & 25 tahun (Laki-laki)", "19 tahun (Perempuan) & 21 tahun (Laki-laki)", "25 tahun (Perempuan) & 30 tahun (Laki-laki)"],
+                answer: 1
+            },
+            {
+                question: "Ancaman utama bagi masa depan remaja yang harus diwaspadai dalam pilar TRIAD KRR meliputi...",
+                options: ["Gaya Hidup Mewah, Konsumerisme, Malas", "Seks Bebas, Pernikahan Dini, Penyalahgunaan NAPZA", "Putus Sekolah, Kriminalitas, Menganggur", "Hoaks, Game Online, Tawuran"],
+                answer: 1
+            },
+            {
+                question: "Manuskrip Bugis menyebutkan 'Aja' mumaelo riparioloang cinnamu ri amaccangmu' (Jangan mendahului nafsumu sebelum kecerdasanmu). Hal ini selaras dengan pilar...",
+                options: ["Kesehatan Reproduksi", "Pendidikan Sebaya", "Pendewasaan Usia Perkawinan (PUP)", "Pencegahan Stunting"],
+                answer: 2
+            },
+            {
+                question: "Siri' (Harga diri) dalam konteks kesehatan reproduksi remaja Bugis-Makassar berarti...",
+                options: ["Malu melakukan perbuatan amoral yang merusak kehormatan diri dan keluarga", "Malu bergaul dengan teman sebaya yang berbeda keyakinan", "Takut membicarakan organ tubuh sendiri secara ilmiah", "Sikap tertutup terhadap program sosialisasi kesehatan"],
+                answer: 0
+            },
+            {
+                question: "Filosofi 'Aja' mualai tappe' ri runtu'e' (Jangan bersandar pada tiang yang hampir roboh) mendidik remaja untuk...",
+                options: ["Mengikuti tren pergaulan bebas demi pertemanan", "Memiliki keteguhan prinsip (Getteng) menolak pergaulan yang merusak", "Saling menyalahkan ketika tertimpa masalah bersama", "Menyerah menghadapi tekanan dari luar lingkungan sekolah"],
+                answer: 1
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            const questionArea = document.getElementById('question-area');
+            const nextBtn = document.getElementById('next-btn');
+            nextBtn.style.display = "none";
+
+            if (currentQuestionIndex < quizData.length) {
+                const currentQuiz = quizData[currentQuestionIndex];
+                document.getElementById('question-text').innerText = `${currentQuestionIndex + 1}. ${currentQuiz.question}`;
+                
+                const optionsArea = document.getElementById('options-area');
+                optionsArea.innerHTML = "";
+
+                currentQuiz.options.forEach((option, index) => {
+                    const button = document.createElement('button');
+                    button.innerText = option;
+                    button.classList.add('quiz-option');
+                    button.onclick = () => checkAnswer(index, button);
+                    optionsArea.appendChild(button);
+                });
+            } else {
+                const finalScore = Math.round((score / quizData.length) * 100);
+                questionArea.innerHTML = `
+                    <div style="text-align:center; padding: 1rem 0;">
+                        <h3 style="font-size: 1.8rem; color: #D4AF37;">Kuis Selesai! 🎉</h3>
+                        <p style="font-size: 1.2rem; margin: 1rem 0;">Skor Akhir Kamu: <strong style="color:var(--primary); font-size:1.8rem;">${finalScore}</strong> / 100</p>
+                        <p style="font-weight:500; font-size:0.95rem; margin-bottom: 2rem;">Luar biasa! Kamu telah melangkah jauh memahami pentingnya perencanaan masa depan berbekal adat kehormatan Bugis.</p>
+                        <button class="quiz-btn" style="display:inline-block;" onclick="resetQuiz()">Ulangi Kuis</button>
+                    </div>
+                `;
+            }
+        }
+
+        function checkAnswer(selectedIndex, selectedButton) {
+            const currentQuiz = quizData[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            
+            options.forEach(opt => opt.disabled = true);
+
+            if (selectedIndex === currentQuiz.answer) {
+                selectedButton.style.backgroundColor = "#20B2AA";
+                selectedButton.style.color = "white";
+                selectedButton.style.borderColor = "#20B2AA";
+                score++;
+            } else {
+                selectedButton.style.backgroundColor = "#CD5C5C";
+                selectedButton.style.color = "white";
+                selectedButton.style.borderColor = "#CD5C5C";
+                
+                options[currentQuiz.answer].style.backgroundColor = "#20B2AA";
+                options[currentQuiz.answer].style.color = "white";
+                options[currentQuiz.answer].style.borderColor = "#20B2AA";
+            }
+
+            document.getElementById('next-btn').style.display = "inline-block";
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
